@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双梯控制台 · AX7020</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <div class="brand"><span class="brand-icon">↕</span><div><span class="eyebrow">AX7020 / VIO CONTROL</span><h1>双梯控制台</h1></div></div>
+      <div class="header-actions"><span id="connection" class="badge offline">等待连接</span><button id="setup-toggle" class="quiet">连接说明 ↗</button></div>
+    </header>
+    <section id="notice" class="notice" role="status" aria-live="polite">正在读取 Vivado 桥接状态…</section>
+    <section id="setup" class="setup panel">
+      <div><span class="eyebrow">GET CONNECTED</span><h2>连接你正在使用的 Vivado</h2></div>
+      <ol><li>在 Hardware Manager 中打开已下载新版程序的板卡，加载配套 <code>elevator_top.ltx</code>。</li><li>将示例路径换成本机的工程目录，在同一个 Vivado 的 Tcl Console 中执行。<pre>cd {/path/to/ax7020-dual-elevator}
+source scripts/vio_web_bridge.tcl</pre></li><li>保持 Vivado 打开。网页自动连接，每 500 ms 读取一次状态。</li></ol>
+      <p>网页服务仅在本机运行，不会自动下载程序。需使用包含弱光提示及 3 秒取消阈值的新版 bit/LTX。</p>
+    </section>
+    <div class="section-heading"><div><span class="eyebrow">LIVE OVERVIEW</span><h2>运行状态</h2></div><span id="sample-time" class="muted">尚无硬件读数</span></div>
+    <section class="lift-grid">
+      <article class="panel lift-card" id="lift-0"><div class="card-heading"><h3><span class="car-dot left"></span>左侧电梯 <span class="muted">A</span></h3><span class="state badge">未连接</span></div><div class="floor-display"><span class="floor-number">—</span><span class="floor-unit">F</span><span class="direction">等待硬件读数</span></div><div class="floor-track" aria-label="左梯楼层与待停提示"></div><div class="pending-label">待停楼层 <span class="pending-summary">—</span></div><div class="source-summary muted">内选 —　上行外呼 —　下行外呼 —</div></article>
+      <article class="panel lift-card" id="lift-1"><div class="card-heading"><h3><span class="car-dot right"></span>右侧电梯 <span class="muted">B</span></h3><span class="state badge">未连接</span></div><div class="floor-display"><span class="floor-number">—</span><span class="floor-unit">F</span><span class="direction">等待硬件读数</span></div><div class="floor-track" aria-label="右梯楼层与待停提示"></div><div class="pending-label">待停楼层 <span class="pending-summary">—</span></div><div class="source-summary muted">内选 —　上行外呼 —　下行外呼 —</div></article>
+    </section>
+    <section class="control-grid">
+      <article class="panel calls"><div class="card-heading"><div><span class="eyebrow">HALL CALLS</span><h2>楼层外呼</h2></div><button id="clear-selection" class="quiet">清空选择</button></div><p class="muted">可同时选择多个楼层、两个方向，然后一次发送。</p><div class="call-head"><span>楼层</span><span>上行 ↑</span><span>下行 ↓</span></div><div id="hall-grid"></div><div class="selection-line"><span id="selection">尚未选择楼层</span><span id="masks" class="muted">UP 00 / DOWN 00</span></div><div class="send-actions"><button id="send-short" class="primary" disabled>登记所选外呼</button><button id="send-long" disabled>取消所选请求</button></div><p id="gesture-status" class="helper" aria-live="polite">登记：按住 150 ms 后自动释放；取消：按住 3.5 秒后自动释放。</p></article>
+      <aside class="side-stack"><article class="panel"><span class="eyebrow">ALARM & INPUTS</span><h2>报警与输入</h2><div class="telemetry"><span>报警锁存</span><strong id="alarm-state">—</strong></div><div class="telemetry"><span>VIO 报警输入</span><strong id="vio-alarm-state">—</strong></div><div class="telemetry"><span>矩阵鬼键</span><strong id="ghost-state">—</strong></div><button id="alarm-on" class="danger full" disabled>触发报警</button><button id="alarm-off" class="full" disabled>释放 VIO 报警输入</button><p class="helper">释放输入后，仍需在板上按 K2+K1 解除报警锁存。</p><div class="divider"></div><button id="release" class="quiet full" disabled>立即释放全部 VIO 外呼按钮</button><p class="helper">释放按住电平；未到长按阈值时，释放会按短按登记。它不会清空待处理请求。</p></article><article class="panel log-panel"><div class="card-heading"><h2>操作记录</h2><span class="muted">本次会话</span></div><ul id="log" aria-live="polite"><li class="muted">尚未发送操作</li></ul></article></aside>
+    </section>
+    <footer><span>仅本机访问 · AX7020 八层双电梯</span><span>状态来自 FPGA VIO · 网页不代替调度器</span></footer>
+  </main>
+</body>
+</html>

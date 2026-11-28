@@ -1,0 +1,11 @@
+build/
+*.jou
+*.log
+*.pb
+.Xil/
+__pycache__/
+*.pyc
+/artifacts/
+/report_work/
+/*.docx
+/实验三_时间与地点.svg
